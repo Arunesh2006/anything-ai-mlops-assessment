@@ -1,0 +1,44 @@
+2026-03-14 16:43:03 | INFO | signal_pipeline | Loaded configuration successfully
+2026-03-14 16:43:03 | ERROR | signal_pipeline | Pipeline failed: Input CSV must contain a 'close' column
+Traceback (most recent call last):
+  File "c:\Codings_VsCode\Assignment_inter\run.py", line 272, in main
+    dataframe = pipeline.load_input_data()
+  File "c:\Codings_VsCode\Assignment_inter\run.py", line 128, in load_input_data
+    raise ValueError("Input CSV must contain a 'close' column")
+ValueError: Input CSV must contain a 'close' column
+2026-03-14 16:43:39 | INFO | signal_pipeline | Loaded configuration successfully
+2026-03-14 16:43:39 | ERROR | signal_pipeline | Pipeline failed: Failed to read CSV: bad delimiter value
+Traceback (most recent call last):
+  File "c:\Codings_VsCode\Assignment_inter\run.py", line 116, in load_input_data
+    dataframe = pd.read_csv(self.input_path, sep=None, engine="python")
+  File "C:\Users\Arunesh Sharma\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "C:\Users\Arunesh Sharma\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "C:\Users\Arunesh Sharma\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Arunesh Sharma\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Arunesh Sharma\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\python_parser.py", line 123, in __init__
+    self.data = self._make_reader(f)
+                ~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\Arunesh Sharma\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\python_parser.py", line 225, in _make_reader
+    line_rdr = csv.reader(StringIO(line), dialect=dia)
+ValueError: bad delimiter value
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Codings_VsCode\Assignment_inter\run.py", line 272, in main
+    dataframe = pipeline.load_input_data()
+  File "c:\Codings_VsCode\Assignment_inter\run.py", line 122, in load_input_data
+    raise ValueError(f"Failed to read CSV: {exc}") from exc
+ValueError: Failed to read CSV: bad delimiter value
+2026-03-14 16:44:30 | INFO | signal_pipeline | Loaded configuration successfully
+2026-03-14 16:44:30 | INFO | signal_pipeline | Loaded input data with 10000 rows
+2026-03-14 16:44:30 | INFO | signal_pipeline | Pipeline completed successfully
+2026-03-14 16:44:45 | INFO | signal_pipeline | Loaded configuration successfully
+2026-03-14 16:44:45 | INFO | signal_pipeline | Loaded input data with 10000 rows
+2026-03-14 16:44:45 | INFO | signal_pipeline | Pipeline completed successfully
